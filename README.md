@@ -2,7 +2,7 @@
 
 A two-wheeled robot that balances on its own and is driven from a PC with an Xbox 360 controller. The balance is maintained by three cascaded control loops running on an ATmega2560 microcontroller.
 
-The hardware still exists but needs repair, so the latest firmware fixes have been compiled but not tested on the robot.
+The hardware still exists but needs repair. The firmware is the original version, and its [known issues](#known-issues) are listed below.
 
 **[Watch the demonstration video](https://www.youtube.com/watch?v=CnfftP7SnFE)**
 
@@ -140,6 +140,16 @@ A prebuilt program from 2015 is provided as [`balance_robot_0.exe`](balance_robo
 ### Configuration
 
 The sensor offsets in `mpu6050DMPInitFromTask()`, in `src/library/mpu6050_6_axis.c`, belong to the original sensor and must be measured again for another one. The controller gains and limits are in `src/library/pid.c` and depend on the motors, the wheels and the weight of the robot.
+
+## Known Issues
+
+These problems were found by reading the code and have not been corrected. The suggested changes have not been tested on the robot.
+
+| File | Problem | Suggested change |
+| --- | --- | --- |
+| `src/user/task.c` | `mpu6050Task()` reads 48 bytes from the sensor FIFO into a 42-byte buffer. A DMP packet has only 42 bytes. | Read 42 bytes. |
+| `src/library/usart2.c` | The receive interrupt uses any byte of 48 or above as an index into the two-element array `rxBit32`, so a corrupted byte can overwrite other memory. | Ignore bytes of 50 and above. |
+| `src/library/pid.c` | The sum in `pidLSpd()` and `pidRSpd()` can exceed 16 bits. With a target speed of 336 and a stalled wheel, the output changes from full forward to full reverse. | Calculate the sum in 32 bits. |
 
 ## Third-Party Software
 
