@@ -7,12 +7,12 @@ int16 pidLSpd(int16 setPoint, int16 feedback)
 {
 	static int16 integration = 0;
 	int16 e;
-	int16 result;
+	int32 result;
 	
 	e = (setPoint - feedback);
 	integration += e;
 	integration = constraint16(-666, 666, integration);
-	result = 75 * e + 12 * integration;
+	result = (int32)75 * e + (int32)12 * integration;
 	return constraint16(-499, 499, result / FIXED_DIV);
 }
 
@@ -20,12 +20,12 @@ int16 pidRSpd(int16 setPoint, int16 feedback)
 {
 	static int16 integration = 0;
 	int16 e;
-	int16 result;
+	int32 result;
 	
 	e = (setPoint - feedback);
 	integration += e;
 	integration = constraint16(-666, 666, integration);
-	result = 75 * e + 12 * integration;
+	result = (int32)75 * e + (int32)12 * integration;
 	return constraint16(-499, 499, result / FIXED_DIV);
 }
 
