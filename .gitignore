@@ -1,0 +1,32 @@
+# Build output of Visual Studio and Atmel Studio
+**/Debug/*
+**/Release/*
+ipch/
+*.aps
+*.eep
+*.elf
+*.exe
+*.hex
+*.idb
+*.ilk
+*.lss
+*.map
+*.ncb
+*.o
+*.obj
+*.opensdf
+*.pch
+*.pdb
+*.res
+*.sdf
+*.srec
+*.tlog
+
+# User settings
+.vs/
+*.atsuo
+*.suo
+*.user
+
+# Prebuilt console
+!/balance_robot_0/Debug/balance_robot_0.exe
