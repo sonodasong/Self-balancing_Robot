@@ -89,6 +89,8 @@ Both programs also contain code for a 24-byte telemetry frame from the robot, ho
 
 ## Hardware
 
+The wheels are driven by two JGA25-371 geared DC motors (12 V, 201 RPM) with 334-line optical encoders, through an L298N dual H-bridge module. PC817 optocouplers separate the microcontroller from the module. The gear ratio was not measured; supplier data for this motor version gives 1:21.3.
+
 | Component | Interface | Arduino pins (ATmega2560 port) |
 | --- | --- | --- |
 | MPU-6050 IMU, address `0x68` | I2C at 400 kHz, INT2 | SDA 20 (PD1), SCL 21 (PD0), INT 19 (PD2) |
@@ -98,7 +100,7 @@ Both programs also contain code for a 24-byte telemetry frame from the robot, ho
 | Right wheel encoder | INT5, GPIO | A 3 (PE5), B 5 (PE3) |
 | Serial link to the PC | USART2 | TXD 16 (PH1), RXD 17 (PH0) |
 
-The PWM frequency is 4 kHz and the PWM outputs are active low, so the motor driver must accept an inverted signal. No schematic is available, and the models of the motors, the motor driver and the serial adapter are not recorded.
+The PWM frequency is 4 kHz. The firmware drives the PWM outputs active low, while the enable inputs of the L298N are active high. The optocouplers must therefore invert the PWM signals. No schematic is available, and the model of the serial adapter is not recorded.
 
 ## Repository Structure
 
