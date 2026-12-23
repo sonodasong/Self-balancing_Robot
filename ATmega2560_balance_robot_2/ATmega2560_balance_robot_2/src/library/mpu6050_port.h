@@ -1,3 +1,8 @@
+/*
+ * Derived from i2cdevlib by Jeff Rowberg, used under the MIT License.
+ * See LICENSE-i2cdevlib.txt in this directory.
+ */
+
 #ifndef __I2CDEV_H__
 #define __I2CDEV_H__
 

@@ -1,3 +1,8 @@
+/*
+ * Derived from i2cdevlib by Jeff Rowberg, used under the MIT License.
+ * See LICENSE-i2cdevlib.txt in this directory.
+ */
+
 #include "decoder.h"
 #include "global.h"
 #include "i2c.h"

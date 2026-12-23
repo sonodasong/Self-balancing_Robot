@@ -1,3 +1,8 @@
+/*
+ * Derived from i2cdevlib by Jeff Rowberg, used under the MIT License.
+ * See LICENSE-i2cdevlib.txt in this directory.
+ */
+
 #include <string.h>
 #include <avr/pgmspace.h>
 #include "mpu6050_port.h"

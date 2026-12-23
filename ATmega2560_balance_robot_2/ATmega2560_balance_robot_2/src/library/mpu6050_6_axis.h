@@ -1,3 +1,8 @@
+/*
+ * Derived from i2cdevlib by Jeff Rowberg, used under the MIT License.
+ * See LICENSE-i2cdevlib.txt in this directory.
+ */
+
 #ifndef __MPU6050_6_AXIS_H__
 #define __MPU6050_6_AXIS_H__
 
