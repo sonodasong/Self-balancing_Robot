@@ -10,7 +10,7 @@ void mpu6050Task(void)
 	mpu6050DMPPend();
 	mpuIntStatus = MPU6050getIntStatus();
 	if (mpuIntStatus & 0x02) {
-		MPU6050getFIFOBytes(fifoBuffer, sizeof(fifoBuffer));
+		MPU6050getFIFOBytes(fifoBuffer, 48);
 		MPU6050dmpGetAccel(buf, fifoBuffer);
 		ax = buf[0];
 		MPU6050dmpGetGyro(buf, fifoBuffer);

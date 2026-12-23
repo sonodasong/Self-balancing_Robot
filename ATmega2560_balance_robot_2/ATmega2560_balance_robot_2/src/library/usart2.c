@@ -41,7 +41,7 @@ ISR(USART2_RX_vect)
 	} else if (rx8 < 48) {
 		rx32 = rx32 << 4;
 		rx32 |= rx8 & 0x0F;
-	} else if (rx8 < 48 + 2) {
+	} else {
 		rxBit32[rx8 - 48] = rx32;
 	}
 }
